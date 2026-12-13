@@ -1,0 +1,9 @@
+name = "hochzeit-rsvp"
+main = "worker.js"
+compatibility_date = "2026-12-13"
+assets = { directory = "public" }
+
+[[d1_databases]]
+binding = "DB"
+database_name = "hochzeit-db"
+database_id = "53c918d5-4ab2-4a20-b752-0005e3d7525c"

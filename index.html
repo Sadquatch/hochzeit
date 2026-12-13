@@ -1,41 +1,137 @@
 <!doctype html>
-<html lang="de">
+<html lang="de-CH">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Hochzeitsanmeldung</title>
+  <title>Hochzeitswebseite</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-  <main class="container">
-    <h1>Hochzeitsanmeldung</h1>
-    <p>Wir freuen uns, dass du mit uns feiern möchtest. Bitte fülle das Formular aus.</p>
+  <header class="site-header">
+    <nav class="site-nav" aria-label="Hauptnavigation">
+      <a href="#start" class="nav-link">Startseite</a>
+      <a href="#locations" class="nav-link">Locations</a>
+      <a href="#ablauf" class="nav-link">Tagesablauf</a>
+      <a href="#rsvp" class="nav-link">RSVP</a>
+      <a href="#infos" class="nav-link">Infos</a>
+      <a href="#team" class="nav-link">Trauzeugen &amp; Tätschmeisterin</a>
+    </nav>
+  </header>
 
-    <form id="rsvp-form">
-      <label for="name">Name *</label>
-      <input id="name" name="name" type="text" required>
+  <main>
+    <section id="start" class="section hero">
+      <div class="container hero-grid">
+        <div>
+          <p class="eyebrow">Wir sagen Ja!</p>
+          <h1 id="hero-couple">Nathalie Buchser &amp; Dominic Künzi</h1>
+          <p id="hero-date" class="hero-date">Samstag, 12. Juni 2027</p>
+          <p id="hero-text" class="lead">
+            Wir freuen uns von Herzen, diesen besonderen Tag mit euch zu feiern. Auf dieser Webseite findet ihr alle wichtigen Informationen rund um unsere Hochzeit.
+          </p>
+          <a href="#rsvp" class="btn-primary">Zu- oder Absage</a>
+        </div>
+        <div class="image-placeholder" aria-hidden="true">Bildplatzhalter</div>
+      </div>
+    </section>
 
-      <label for="email">E-Mail *</label>
-      <input id="email" name="email" type="email" required>
+    <section id="locations" class="section">
+      <div class="container">
+        <h2>Locations</h2>
+        <p id="locations-intro" class="section-intro"></p>
+        <div id="location-cards" class="card-grid"></div>
+      </div>
+    </section>
 
-      <label for="attending">Nimmst du teil? *</label>
-      <select id="attending" name="attending" required>
-        <option value="">Bitte wählen</option>
-        <option value="ja">Ja</option>
-        <option value="nein">Nein</option>
-      </select>
+    <section id="ablauf" class="section section-muted">
+      <div class="container">
+        <h2>Tagesablauf</h2>
+        <p id="timeline-intro" class="section-intro"></p>
+        <ol id="timeline-list" class="timeline"></ol>
+      </div>
+    </section>
 
-      <label for="guests">Anzahl Begleitpersonen</label>
-      <input id="guests" name="guests" type="number" min="0" max="5" value="0">
+    <section id="rsvp" class="section">
+      <div class="container">
+        <h2>RSVP</h2>
+        <p id="rsvp-intro" class="section-intro"></p>
+        <p class="deadline" id="rsvp-deadline"></p>
 
-      <label for="message">Nachricht</label>
-      <textarea id="message" name="message" rows="4" placeholder="Optional"></textarea>
+        <form id="rsvp-form" novalidate>
+          <div class="field-group">
+            <label for="first_name">Vorname *</label>
+            <input id="first_name" name="first_name" type="text" autocomplete="given-name" required>
+            <p class="field-error" id="error-first_name" aria-live="polite"></p>
+          </div>
 
-      <button type="submit">Anmeldung senden</button>
-    </form>
+          <div class="field-group">
+            <label for="last_name">Nachname *</label>
+            <input id="last_name" name="last_name" type="text" autocomplete="family-name" required>
+            <p class="field-error" id="error-last_name" aria-live="polite"></p>
+          </div>
 
-    <p id="status" aria-live="polite"></p>
+          <fieldset class="field-group">
+            <legend>Teilnahme *</legend>
+            <label class="inline-option">
+              <input type="radio" name="attendance" value="yes" required>
+              Ich komme sehr gerne
+            </label>
+            <label class="inline-option">
+              <input type="radio" name="attendance" value="no" required>
+              Ich kann leider nicht teilnehmen
+            </label>
+            <p class="field-error" id="error-attendance" aria-live="polite"></p>
+          </fieldset>
+
+          <div class="field-group">
+            <label for="dietary_notes">Allergien / Unverträglichkeiten &amp; besondere Ernährungsbedürfnisse</label>
+            <textarea id="dietary_notes" name="dietary_notes" rows="4"></textarea>
+            <p class="field-error" id="error-dietary_notes" aria-live="polite"></p>
+          </div>
+
+          <div class="field-group">
+            <label for="message">Persönliche Nachricht</label>
+            <textarea id="message" name="message" rows="4"></textarea>
+            <p class="field-error" id="error-message" aria-live="polite"></p>
+          </div>
+
+          <button type="submit" id="submit-btn">Rückmeldung senden</button>
+        </form>
+
+        <p id="form-status" aria-live="polite" class="status-text"></p>
+      </div>
+    </section>
+
+    <section id="infos" class="section section-muted">
+      <div class="container">
+        <h2>Infos</h2>
+        <article class="info-card">
+          <h3>Hochzeit ohne Kinder</h3>
+          <p id="no-kids-text"></p>
+        </article>
+        <article class="info-card">
+          <h3>Dresscode</h3>
+          <p id="dresscode-text"></p>
+        </article>
+      </div>
+    </section>
+
+    <section id="team" class="section">
+      <div class="container">
+        <h2>Trauzeugen &amp; Tätschmeisterin</h2>
+        <p id="team-intro" class="section-intro"></p>
+        <div id="team-cards" class="card-grid"></div>
+      </div>
+    </section>
   </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p id="footer-text"></p>
+    </div>
+  </footer>
 
   <script src="script.js"></script>
 </body>

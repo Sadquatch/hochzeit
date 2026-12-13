@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Hochzeitsanmeldung</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="container">
+    <h1>Hochzeitsanmeldung</h1>
+    <p>Wir freuen uns, dass du mit uns feiern möchtest. Bitte fülle das Formular aus.</p>
+
+    <form id="rsvp-form">
+      <label for="name">Name *</label>
+      <input id="name" name="name" type="text" required>
+
+      <label for="email">E-Mail *</label>
+      <input id="email" name="email" type="email" required>
+
+      <label for="attending">Nimmst du teil? *</label>
+      <select id="attending" name="attending" required>
+        <option value="">Bitte wählen</option>
+        <option value="ja">Ja</option>
+        <option value="nein">Nein</option>
+      </select>
+
+      <label for="guests">Anzahl Begleitpersonen</label>
+      <input id="guests" name="guests" type="number" min="0" max="5" value="0">
+
+      <label for="message">Nachricht</label>
+      <textarea id="message" name="message" rows="4" placeholder="Optional"></textarea>
+
+      <button type="submit">Anmeldung senden</button>
+    </form>
+
+    <p id="status" aria-live="polite"></p>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
+

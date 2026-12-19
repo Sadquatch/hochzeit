@@ -244,17 +244,17 @@ function combineDietaryNotes(row) {
   if (allergies && dietaryNeeds) {
     return `${allergies} | ${dietaryNeeds}`;
   }
-
-  function normalizeTravelMode(value) {
-    if (value === "oev") {
-      return "ÖV";
-    }
-    if (value === "auto") {
-      return "Auto";
-    }
-    return "";
-  }
   return allergies || dietaryNeeds || "";
+}
+
+function normalizeTravelMode(value) {
+  if (value === "oev") {
+    return "ÖV";
+  }
+  if (value === "auto") {
+    return "Auto";
+  }
+  return "";
 }
 
 function jsonResponse(payload, status) {

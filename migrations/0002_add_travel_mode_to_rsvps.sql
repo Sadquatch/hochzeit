@@ -1,0 +1,1 @@
+ALTER TABLE rsvps ADD COLUMN travel_mode TEXT NOT NULL DEFAULT '';

@@ -127,14 +127,13 @@ h3 {
   max-width: 70ch;
 }
 
-.image-placeholder {
-  border: 2px dashed rgba(94, 110, 89, 0.45);
-  border-radius: var(--radius);
+.hero-image {
+  width: 100%;
   min-height: 260px;
-  background: linear-gradient(145deg, #f8f3ec, #f0e5d7);
-  display: grid;
-  place-content: center;
-  color: var(--sage-dark);
+  max-height: 460px;
+  object-fit: cover;
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
 }
 
 .btn-primary,

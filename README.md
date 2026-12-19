@@ -41,7 +41,7 @@ Danach ist die Seite über Wrangler lokal erreichbar; das Formular sendet an `/a
 ## API
 
 - `POST /api/rsvp`
-  - erwartet JSON mit `first_name`, `last_name`, `attendance` (`yes`/`no`)
+  - erwartet JSON mit `first_name`, `last_name`, `attendance` (`yes`/`no`), `travel_mode` (`oev`/`auto`)
   - optional: `dietary_notes`, `message`
   - validiert serverseitig und speichert in D1
 - `GET /api/rsvp/export.csv`

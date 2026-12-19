@@ -33,7 +33,12 @@
           </p>
           <a href="#rsvp" class="btn-primary">Zu- oder Absage</a>
         </div>
-        <div class="image-placeholder" aria-hidden="true">Bildplatzhalter</div>
+        <img
+          class="hero-image"
+          src="pictures/dominic_nathalie.jpeg"
+          alt="Nathalie Buchser und Dominic Künzi"
+          loading="eager"
+        >
       </div>
     </section>
 
@@ -83,6 +88,19 @@
               Ich kann leider nicht teilnehmen
             </label>
             <p class="field-error" id="error-attendance" aria-live="polite"></p>
+          </fieldset>
+
+          <fieldset class="field-group">
+            <legend>Anreise *</legend>
+            <label class="inline-option">
+              <input type="radio" name="travel_mode" value="oev" required>
+              ÖV
+            </label>
+            <label class="inline-option">
+              <input type="radio" name="travel_mode" value="auto" required>
+              Auto
+            </label>
+            <p class="field-error" id="error-travel_mode" aria-live="polite"></p>
           </fieldset>
 
           <div class="field-group">

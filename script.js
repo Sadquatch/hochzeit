@@ -4,7 +4,7 @@ const form = document.getElementById("rsvp-form");
 const submitButton = document.getElementById("submit-btn");
 const formStatus = document.getElementById("form-status");
 
-const requiredFields = ["first_name", "last_name", "attendance"];
+const requiredFields = ["first_name", "last_name", "attendance", "travel_mode"];
 
 function setFormStatus(message, type) {
   formStatus.textContent = message;
@@ -48,6 +48,7 @@ function collectPayload() {
     first_name: (data.get("first_name") || "").toString().trim(),
     last_name: (data.get("last_name") || "").toString().trim(),
     attendance: (data.get("attendance") || "").toString().trim(),
+    travel_mode: (data.get("travel_mode") || "").toString().trim(),
     dietary_notes: (data.get("dietary_notes") || "").toString().trim(),
     message: (data.get("message") || "").toString().trim()
   };
@@ -62,6 +63,9 @@ function validatePayload(payload) {
   }
   if (payload.attendance && payload.attendance !== "yes" && payload.attendance !== "no") {
     errors.attendance = "Bitte eine gültige Auswahl treffen.";
+  }
+  if (payload.travel_mode && payload.travel_mode !== "oev" && payload.travel_mode !== "auto") {
+    errors.travel_mode = "Bitte ÖV oder Auto auswählen.";
   }
   if (payload.first_name.length > 100) {
     errors.first_name = "Bitte maximal 100 Zeichen verwenden.";

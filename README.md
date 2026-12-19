@@ -48,3 +48,25 @@ Danach ist die Seite über Wrangler lokal erreichbar; das Formular sendet an `/a
   - Zugriff nur mit `Authorization: Bearer <token>` oder `?token=<token>`
   - liefert CSV-Download mit allen RSVP-Einträgen
 
+## Google Sheets Automatisierung
+
+Eine GitHub Action synchronisiert die RSVP-Daten automatisch aus dem CSV-Export in ein Google Sheet:
+
+- Workflow: `.github/workflows/sync-rsvp-to-google-sheets.yml`
+- Script: `scripts/sync_rsvp_to_sheets.py`
+- Zeitplan: täglich um `06:00 UTC` (zusätzlich manuell per `Run workflow`)
+
+### Einmalige Einrichtung
+
+1. In Google Cloud ein Service Account für die Sheets API erstellen und JSON-Key herunterladen.
+2. In Google Sheet die Service-Account-E-Mail als Editor freigeben.
+3. In GitHub unter **Settings → Secrets and variables → Actions** folgende **Repository Secrets** setzen:
+   - `RSVP_EXPORT_URL`  
+     z. B. `https://hochzeit-rsvp.<subdomain>.workers.dev/api/rsvp/export.csv`
+   - `RSVP_EXPORT_TOKEN`
+   - `GOOGLE_SHEETS_SERVICE_ACCOUNT_JSON` (kompletter JSON-Inhalt in einer Zeile)
+   - `GOOGLE_SHEETS_SPREADSHEET_ID` (aus der Sheet-URL)
+   - optional: `GOOGLE_SHEETS_TAB_NAME` (Default ist `RSVP`)
+
+Danach kannst du den Workflow manuell starten oder auf den täglichen Lauf warten.
+

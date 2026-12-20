@@ -70,3 +70,16 @@ Eine GitHub Action synchronisiert die RSVP-Daten automatisch aus dem CSV-Export 
 
 Danach kannst du den Workflow manuell starten oder auf den täglichen Lauf warten.
 
+## Auto-Deploy bei Push auf `main`
+
+Workflow: `.github/workflows/deploy-worker.yml`
+
+- Läuft bei jedem Push auf `main` (zusätzlich manuell via `workflow_dispatch`)
+- Führt zuerst `npm run db:migrate:remote` aus
+- Deployt danach den Worker mit `npm run deploy`
+
+Benötigte GitHub Repository Secrets:
+
+- `CLOUDFLARE_API_TOKEN`
+- `CLOUDFLARE_ACCOUNT_ID`
+

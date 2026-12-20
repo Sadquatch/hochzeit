@@ -173,30 +173,76 @@ function renderTeam(content) {
 }
 
 function setupSectionHighlight() {
-  const sections = document.querySelectorAll("main section[id]");
+  const sections = Array.from(document.querySelectorAll("main section[id]"));
   const links = Array.from(document.querySelectorAll(".nav-link"));
+  if (sections.length === 0 || links.length === 0) {
+    return;
+  }
+
   const linkById = new Map(links.map((link) => [link.getAttribute("href").slice(1), link]));
+  const header = document.querySelector(".site-header");
 
-  const observer = new IntersectionObserver(
-    (entries) => {
-      for (const entry of entries) {
-        if (!entry.isIntersecting) {
-          continue;
-        }
-        links.forEach((link) => link.classList.remove("active"));
-        const activeLink = linkById.get(entry.target.id);
-        if (activeLink) {
-          activeLink.classList.add("active");
-        }
-      }
-    },
-    {
-      threshold: 0.35,
-      rootMargin: "-30% 0px -50% 0px"
+  const setActiveLink = (sectionId) => {
+    links.forEach((link) => link.classList.remove("active"));
+    const activeLink = linkById.get(sectionId);
+    if (activeLink) {
+      activeLink.classList.add("active");
     }
-  );
+  };
 
-  sections.forEach((section) => observer.observe(section));
+  const updateActiveLink = () => {
+    const headerOffset = (header?.offsetHeight || 0) + 24;
+    const scrollPosition = window.scrollY + headerOffset;
+    let activeSectionId = sections[0].id;
+
+    for (const section of sections) {
+      if (section.offsetTop <= scrollPosition) {
+        activeSectionId = section.id;
+      } else {
+        break;
+      }
+    }
+
+    const nearBottom =
+      window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 2;
+    if (nearBottom) {
+      activeSectionId = sections[sections.length - 1].id;
+    }
+
+    setActiveLink(activeSectionId);
+  };
+
+  window.addEventListener("scroll", updateActiveLink, { passive: true });
+  window.addEventListener("resize", updateActiveLink);
+  updateActiveLink();
+}
+
+function setupMobileNav() {
+  const nav = document.getElementById("primary-nav");
+  const toggle = document.getElementById("nav-toggle");
+  if (!nav || !toggle) {
+    return;
+  }
+
+  const closeNav = () => {
+    nav.classList.remove("open");
+    toggle.setAttribute("aria-expanded", "false");
+    toggle.setAttribute("aria-label", "Menü öffnen");
+  };
+
+  toggle.addEventListener("click", () => {
+    const isOpen = nav.classList.toggle("open");
+    toggle.setAttribute("aria-expanded", String(isOpen));
+    toggle.setAttribute("aria-label", isOpen ? "Menü schliessen" : "Menü öffnen");
+  });
+
+  nav.querySelectorAll(".nav-link").forEach((link) => {
+    link.addEventListener("click", () => {
+      if (window.innerWidth < 768) {
+        closeNav();
+      }
+    });
+  });
 }
 
 async function initContent() {
@@ -250,3 +296,4 @@ form.addEventListener("submit", async (event) => {
 
 void initContent();
 setupSectionHighlight();
+setupMobileNav();

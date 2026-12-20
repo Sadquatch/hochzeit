@@ -22,3 +22,13 @@ Bei **jeder** Änderung an RSVP-Datenmodell, Feldern, Validierung oder Export gi
    - auf 200/Erfolg prüfen und kontrollieren, dass neue/umbenannte Spalten korrekt im Sheet ankommen
 
 Ziel: **Keine Teil-Updates** mehr. Jede DB-Änderung ist erst abgeschlossen, wenn Cloudflare, GitHub und Sync-Pipeline konsistent und verifiziert sind.
+
+## Aktueller Automations-Status
+
+Die Automatisierung ist eingerichtet:
+
+- **GitHub Actions Deploy-Pipeline** ist aktiv und deployt den Worker sowie D1-Migrationen automatisiert bei Push auf `main`.
+- **Cloudflare-Anbindung** (Account/Token + Worker/D1) ist für die Pipeline konfiguriert.
+- **Google-Sheets-Sync** läuft über die Action `sync-rsvp-to-google-sheets` (manuell + geplant) und zieht die RSVP-Daten aus dem CSV-Export.
+
+Wichtige Voraussetzung bleibt: benötigte Secrets in GitHub und Cloudflare müssen aktuell und konsistent gehalten werden.

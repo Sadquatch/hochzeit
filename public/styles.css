@@ -68,9 +68,25 @@ h3 {
   backdrop-filter: blur(6px);
 }
 
-.site-nav {
+.site-header-inner {
   width: min(1120px, calc(100% - 1rem));
   margin: 0 auto;
+}
+
+.nav-toggle {
+  display: none;
+  margin: 0.7rem 0.5rem;
+  border: 1px solid rgba(95, 90, 84, 0.25);
+  border-radius: 10px;
+  padding: 0.42rem 0.7rem;
+  font-size: 1.15rem;
+  line-height: 1;
+  background: #fff;
+  color: var(--sage-dark);
+  box-shadow: var(--shadow);
+}
+
+.site-nav {
   display: flex;
   gap: 0.35rem;
   overflow-x: auto;
@@ -84,17 +100,19 @@ h3 {
   padding: 0.45rem 0.8rem;
   border-radius: 999px;
   white-space: nowrap;
-  transition: background-color 180ms ease, color 180ms ease;
+  transition: background-color 180ms ease, color 180ms ease, box-shadow 180ms ease;
 }
 
 .nav-link:hover {
-  background: rgba(168, 184, 160, 0.26);
+  background: rgba(168, 184, 160, 0.34);
   color: var(--sage-dark);
+  box-shadow: 0 6px 12px rgba(94, 110, 89, 0.2);
 }
 
 .nav-link.active {
-  background: var(--sage-dark);
-  color: #fff;
+  background: rgba(168, 184, 160, 0.34);
+  color: var(--sage-dark);
+  box-shadow: 0 6px 12px rgba(94, 110, 89, 0.2);
 }
 
 .section {
@@ -353,6 +371,25 @@ textarea {
 
   .timeline {
     grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 767px) {
+  .nav-toggle {
+    display: inline-block;
+  }
+
+  .site-nav {
+    display: none;
+    flex-direction: column;
+    gap: 0.25rem;
+    overflow: visible;
+    padding-top: 0;
+  }
+
+  .site-nav.open {
+    display: flex;
+    padding-bottom: 0.6rem;
   }
 }
 

@@ -4,7 +4,7 @@ const form = document.getElementById("rsvp-form");
 const submitButton = document.getElementById("submit-btn");
 const formStatus = document.getElementById("form-status");
 
-const requiredFields = ["first_name", "last_name", "attendance", "travel_mode", "meal_preference"];
+const baseRequiredFields = ["first_name", "last_name", "attendance"];
 
 function setFormStatus(message, type) {
   formStatus.textContent = message;
@@ -57,10 +57,17 @@ function collectPayload() {
 
 function validatePayload(payload) {
   const errors = {};
-  for (const field of requiredFields) {
+  for (const field of baseRequiredFields) {
     if (!payload[field]) {
       errors[field] = "Dieses Feld ist erforderlich.";
     }
+  }
+  const isAttending = payload.attendance === "yes";
+  if (isAttending && !payload.travel_mode) {
+    errors.travel_mode = "Dieses Feld ist erforderlich.";
+  }
+  if (isAttending && !payload.meal_preference) {
+    errors.meal_preference = "Dieses Feld ist erforderlich.";
   }
   if (payload.attendance && payload.attendance !== "yes" && payload.attendance !== "no") {
     errors.attendance = "Bitte eine gültige Auswahl treffen.";
@@ -113,14 +120,15 @@ function mapSectionText(content) {
   setText("hero-date", content.weddingDateLabel);
   setText("hero-text", content.heroText);
   setText("hero-deadline-note", content.heroDeadlineNote);
-  setText("hero-hotel-note", content.heroHotelNote);
+  setText("hotel-note-text", content.hotelNoteText);
   setText("locations-intro", content.locationsIntro);
   setText("rsvp-intro", content.rsvpIntro);
   setText("update-note-text", content.updateNoteText);
-  setText("no-kids-text", content.noKidsText);
   setText("dresscode-text", content.dresscodeText);
   setText("team-intro", content.teamIntro);
   setText("footer-text", content.footerText);
+  emphasizeDateInElement("hero-deadline-note", content.rsvpDeadline);
+  emphasizeDateInElement("rsvp-intro", content.rsvpDeadline);
 }
 
 function setText(id, value) {
@@ -128,6 +136,223 @@ function setText(id, value) {
   if (el) {
     el.textContent = value || "";
   }
+}
+
+function emphasizeDateInElement(id, dateText) {
+  if (!dateText) {
+    return;
+  }
+  const el = document.getElementById(id);
+  if (!el) {
+    return;
+  }
+  const text = el.textContent || "";
+  if (!text.includes(dateText)) {
+    return;
+  }
+
+  const parts = text.split(dateText);
+  const fragment = document.createDocumentFragment();
+  for (let index = 0; index < parts.length; index += 1) {
+    fragment.append(parts[index]);
+    if (index < parts.length - 1) {
+      const strong = document.createElement("strong");
+      strong.textContent = dateText;
+      fragment.append(strong);
+    }
+  }
+  el.replaceChildren(fragment);
+}
+
+function setRadioGroupRequired(fieldName, isRequired) {
+  const radioGroup = form.elements[fieldName];
+  if (!(radioGroup instanceof RadioNodeList)) {
+    return;
+  }
+  Array.from(radioGroup).forEach((radio) => {
+    radio.required = isRequired;
+  });
+}
+
+function clearFieldError(fieldName) {
+  const errorEl = document.getElementById(`error-${fieldName}`);
+  if (errorEl) {
+    errorEl.textContent = "";
+  }
+}
+
+function toggleAttendanceDependentFields() {
+  const attendanceValue = form.elements.attendance.value;
+  const isAttending = attendanceValue === "yes";
+  const travelGroup = document.getElementById("travel-mode-group");
+  const mealGroup = document.getElementById("meal-preference-group");
+  const dietaryGroup = document.getElementById("dietary-notes-group");
+
+  [travelGroup, mealGroup, dietaryGroup].forEach((group) => {
+    if (!group) {
+      return;
+    }
+    group.classList.toggle("is-hidden", !isAttending);
+    group.setAttribute("aria-hidden", String(!isAttending));
+  });
+
+  setRadioGroupRequired("travel_mode", isAttending);
+  setRadioGroupRequired("meal_preference", isAttending);
+
+  if (!isAttending) {
+    const travelRadios = form.elements.travel_mode;
+    if (travelRadios instanceof RadioNodeList) {
+      Array.from(travelRadios).forEach((radio) => {
+        radio.checked = false;
+        radio.classList.remove("input-error");
+      });
+    }
+    const mealRadios = form.elements.meal_preference;
+    if (mealRadios instanceof RadioNodeList) {
+      Array.from(mealRadios).forEach((radio) => {
+        radio.checked = false;
+        radio.classList.remove("input-error");
+      });
+    }
+    clearFieldError("travel_mode");
+    clearFieldError("meal_preference");
+    form.elements.dietary_notes.value = "";
+    form.elements.dietary_notes.classList.remove("input-error");
+    clearFieldError("dietary_notes");
+  }
+}
+
+function setupAttendanceFieldVisibility() {
+  const attendanceRadios = form.elements.attendance;
+  if (!(attendanceRadios instanceof RadioNodeList)) {
+    return;
+  }
+  Array.from(attendanceRadios).forEach((radio) => {
+    radio.addEventListener("change", toggleAttendanceDependentFields);
+  });
+  toggleAttendanceDependentFields();
+}
+
+function launchConfettiOnLoad() {
+  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    return;
+  }
+
+  const canvas = document.createElement("canvas");
+  canvas.setAttribute("aria-hidden", "true");
+  Object.assign(canvas.style, {
+    position: "fixed",
+    inset: "0",
+    width: "100%",
+    height: "100%",
+    pointerEvents: "none",
+    zIndex: "9999"
+  });
+  document.body.appendChild(canvas);
+
+  const ctx = canvas.getContext("2d");
+  if (!ctx) {
+    canvas.remove();
+    return;
+  }
+
+  const colors = ["#c9a86a", "#a8b8a0", "#5e6e59", "#ffffff", "#e7d8c0"];
+  const pieces = [];
+  const totalPieces = Math.min(180, Math.max(90, Math.floor(window.innerWidth / 6)));
+  const durationMs = 5200;
+  const gravity = 0.075;
+  const drag = 0.997;
+  let animationId = 0;
+  let startTime = 0;
+
+  const resize = () => {
+    const ratio = window.devicePixelRatio || 1;
+    canvas.width = Math.floor(window.innerWidth * ratio);
+    canvas.height = Math.floor(window.innerHeight * ratio);
+    ctx.setTransform(ratio, 0, 0, ratio, 0, 0);
+  };
+
+  const spawn = () => {
+    pieces.length = 0;
+    const leftOrigin = { x: -18, y: window.innerHeight * (0.25 + Math.random() * 0.2) };
+    const rightOrigin = { x: window.innerWidth + 18, y: window.innerHeight * (0.25 + Math.random() * 0.2) };
+
+    for (let i = 0; i < totalPieces; i += 1) {
+      const fromLeft = i % 2 === 0;
+      const origin = fromLeft ? leftOrigin : rightOrigin;
+      const horizontalDirection = fromLeft ? 1 : -1;
+      const speedX = 2.2 + Math.random() * 3.2;
+      const speedY = -(2.8 + Math.random() * 3.4);
+      const shapeRoll = Math.random();
+
+      pieces.push({
+        x: origin.x + (fromLeft ? Math.random() * 24 : -Math.random() * 24),
+        y: origin.y + (Math.random() - 0.5) * 28,
+        vx: horizontalDirection * speedX,
+        vy: speedY,
+        size: 4 + Math.random() * 8,
+        rotation: Math.random() * Math.PI * 2,
+        vr: -0.09 + Math.random() * 0.18,
+        color: colors[Math.floor(Math.random() * colors.length)],
+        shape: shapeRoll > 0.66 ? "streamer" : shapeRoll > 0.33 ? "rect" : "circle",
+        sway: 0.6 + Math.random() * 1.4,
+        swaySpeed: 0.02 + Math.random() * 0.03
+      });
+    }
+  };
+
+  const drawPiece = (piece, alpha) => {
+    ctx.save();
+    ctx.translate(piece.x, piece.y);
+    ctx.rotate(piece.rotation);
+    ctx.globalAlpha = alpha;
+    ctx.fillStyle = piece.color;
+    if (piece.shape === "circle") {
+      ctx.beginPath();
+      ctx.arc(0, 0, piece.size * 0.45, 0, Math.PI * 2);
+      ctx.fill();
+    } else if (piece.shape === "streamer") {
+      ctx.fillRect(-piece.size * 0.22, -piece.size, piece.size * 0.44, piece.size * 2);
+    } else {
+      ctx.fillRect(-piece.size / 2, -piece.size / 2, piece.size, piece.size * 0.65);
+    }
+    ctx.restore();
+  };
+
+  const tick = (timestamp) => {
+    if (!startTime) {
+      startTime = timestamp;
+    }
+    const elapsed = timestamp - startTime;
+    const fadeStart = durationMs - 1400;
+    const alpha = elapsed >= fadeStart ? Math.max(0, 1 - (elapsed - fadeStart) / 1400) : 1;
+    ctx.clearRect(0, 0, window.innerWidth, window.innerHeight);
+
+    for (const piece of pieces) {
+      piece.vy += gravity;
+      piece.vx *= drag;
+      piece.vy *= drag;
+      piece.x += Math.sin(elapsed * piece.swaySpeed + piece.rotation) * piece.sway;
+      piece.x += piece.vx;
+      piece.y += piece.vy;
+      piece.rotation += piece.vr;
+      drawPiece(piece, alpha);
+    }
+
+    if (elapsed < durationMs) {
+      animationId = window.requestAnimationFrame(tick);
+      return;
+    }
+
+    window.cancelAnimationFrame(animationId);
+    window.removeEventListener("resize", resize);
+    canvas.remove();
+  };
+
+  resize();
+  spawn();
+  window.addEventListener("resize", resize);
+  animationId = window.requestAnimationFrame(tick);
 }
 
 function renderLocations(content) {
@@ -159,14 +384,34 @@ function renderTeam(content) {
   root.innerHTML = "";
   for (const member of content.team) {
     const tasks = member.tasks.map((task) => `<li>${task}</li>`).join("");
+    const initials = member.name
+      .split(" ")
+      .filter(Boolean)
+      .map((part) => part[0]?.toUpperCase() || "")
+      .slice(0, 2)
+      .join("");
+    const avatar = member.image
+      ? `<div class="person-avatar-wrap"><img class="person-avatar" src="${member.image}" alt="${member.name}"></div>`
+      : `<div class="person-avatar-wrap"><div class="person-avatar person-avatar-placeholder" aria-hidden="true">${initials}</div></div>`;
+    const phone = member.phoneRaw && member.phoneDisplay
+      ? `<p><a class="text-link" href="tel:${member.phoneRaw}">${member.phoneDisplay}</a></p>`
+      : "";
+    const whatsapp = member.whatsapp
+      ? `<p><a class="text-link" href="${member.whatsapp}" target="_blank" rel="noopener noreferrer">WhatsApp schreiben</a></p>`
+      : "";
     const card = document.createElement("article");
     card.className = "card";
     card.innerHTML = `
-      <h3>${member.name}</h3>
-      <p class="meta">${member.role}</p>
+      <div class="person-header">
+        ${avatar}
+        <div class="person-title">
+          <h3>${member.name}</h3>
+          <p class="meta">${member.role}</p>
+        </div>
+      </div>
       <ul>${tasks}</ul>
-      <p><a class="text-link" href="tel:${member.phoneRaw}">${member.phoneDisplay}</a></p>
-      <p><a class="text-link" href="${member.whatsapp}" target="_blank" rel="noopener noreferrer">WhatsApp schreiben</a></p>
+      ${phone}
+      ${whatsapp}
     `;
     root.appendChild(card);
   }
@@ -297,3 +542,5 @@ form.addEventListener("submit", async (event) => {
 void initContent();
 setupSectionHighlight();
 setupMobileNav();
+setupAttendanceFieldVisibility();
+launchConfettiOnLoad();

@@ -27,7 +27,7 @@
         <a href="#rsvp" class="nav-link">Anmeldung</a>
         <a href="#infos" class="nav-link">Infos</a>
         <a href="#locations" class="nav-link">Locations</a>
-        <a href="#team" class="nav-link">Trauzeugen &amp; Tätschmeisterin</a>
+        <a href="#team" class="nav-link">Kontaktpersonen</a>
       </nav>
     </div>
   </header>
@@ -43,7 +43,6 @@
             Wir freuen uns von Herzen, diesen besonderen Tag mit euch zu feiern. Auf dieser Webseite findet ihr alle wichtigen Informationen rund um unsere Hochzeit.
           </p>
           <p id="hero-deadline-note" class="lead"></p>
-          <p id="hero-hotel-note" class="lead"></p>
           <a href="#rsvp" class="btn-primary">Zu- oder Absage</a>
         </div>
         <div class="hero-image-wrap">
@@ -88,37 +87,37 @@
             <p class="field-error" id="error-attendance" aria-live="polite"></p>
           </fieldset>
 
-          <fieldset class="field-group">
+          <fieldset id="travel-mode-group" class="field-group attendance-yes-only is-hidden">
             <legend>Anreise *</legend>
             <label class="inline-option">
-              <input type="radio" name="travel_mode" value="oev" required>
+              <input type="radio" name="travel_mode" value="oev">
               ÖV
             </label>
             <label class="inline-option">
-              <input type="radio" name="travel_mode" value="auto" required>
+              <input type="radio" name="travel_mode" value="auto">
               Auto
             </label>
             <p class="field-error" id="error-travel_mode" aria-live="polite"></p>
           </fieldset>
 
-          <fieldset class="field-group">
+          <fieldset id="meal-preference-group" class="field-group attendance-yes-only is-hidden">
             <legend>Menüwahl *</legend>
             <label class="inline-option">
-              <input type="radio" name="meal_preference" value="meat" required>
+              <input type="radio" name="meal_preference" value="meat">
               Fleisch
             </label>
             <label class="inline-option">
-              <input type="radio" name="meal_preference" value="vegetarian" required>
+              <input type="radio" name="meal_preference" value="vegetarian">
               Vegetarisch
             </label>
             <label class="inline-option">
-              <input type="radio" name="meal_preference" value="vegan" required>
+              <input type="radio" name="meal_preference" value="vegan">
               Vegan
             </label>
             <p class="field-error" id="error-meal_preference" aria-live="polite"></p>
           </fieldset>
 
-          <div class="field-group">
+          <div id="dietary-notes-group" class="field-group attendance-yes-only is-hidden">
             <label for="dietary_notes">Allergien / Unverträglichkeiten</label>
             <textarea id="dietary_notes" name="dietary_notes" rows="4"></textarea>
             <p class="field-error" id="error-dietary_notes" aria-live="polite"></p>
@@ -145,8 +144,8 @@
           <p id="update-note-text"></p>
         </article>
         <article class="info-card">
-          <h3>Hochzeit ohne Kinder</h3>
-          <p id="no-kids-text"></p>
+          <h3>Übernachtung</h3>
+          <p id="hotel-note-text"></p>
         </article>
         <article class="info-card">
           <h3>Dresscode</h3>
@@ -165,7 +164,7 @@
 
     <section id="team" class="section">
       <div class="container">
-        <h2>Trauzeugen &amp; Tätschmeisterin</h2>
+        <h2>Kontaktpersonen</h2>
         <p id="team-intro" class="section-intro"></p>
         <div id="team-cards" class="card-grid"></div>
       </div>

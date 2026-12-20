@@ -4,14 +4,14 @@
   "rsvpDeadline": "31.01.2027",
   "heroText": "Wir freuen uns von Herzen, diesen besonderen Tag mit euch zu feiern. Auf dieser Webseite findet ihr alle wichtigen Informationen rund um unsere Hochzeit.",
   "heroDeadlineNote": "Bitte gebt uns bis spätestens 31.01.2027 eure Zu- oder Absage.",
-  "heroHotelNote": "Falls ihr eine Übernachtung braucht: Im Hotel Seegarten Marina in Spiez haben wir ein Kontingent. Ihr könnt dort auf eigene Kosten ein Zimmer reservieren.",
+  "hotelNoteText": "Falls ihr eine Übernachtung braucht: Im Hotel Seegarten Marina in Spiez haben wir ein Kontingent. Ihr könnt dort auf eigene Kosten ein Zimmer reservieren.",
   "locationsIntro": "Damit ihr entspannt ankommt, findet ihr hier alle Infos zu unseren beiden Locations.",
   "timelineIntro": "Unser Tag ist mit viel Liebe geplant. Die definitiven Uhrzeiten ergänzen wir, sobald alles final ist.",
   "rsvpIntro": "Bitte gebt uns bis spätestens 31.01.2027 Bescheid, ob ihr mit uns feiern könnt.",
   "updateNoteText": "Tagesablauf und weitere Infos folgen bis spätestens 30.04.2027.",
   "noKidsText": "Wir möchten unseren besonderen Tag im Kreis der Erwachsenen feiern und bitten euch deshalb, ohne Kinder zu kommen. Wir hoffen auf euer Verständnis und freuen uns darauf, gemeinsam mit euch einen unvergesslichen Tag zu verbringen.",
   "dresscodeText": "Festlich und ganz ihr selbst – tragt, worin ihr euch wohlfühlt und gerne mit uns feiert.",
-  "teamIntro": "Für Fragen, Ideen oder Überraschungen dürft ihr euch gerne direkt bei unserem Team melden.",
+  "teamIntro": "Für Fragen, Ideen, Überraschungen oder Transportabstimmungen dürft ihr euch gerne direkt bei unseren Kontaktpersonen melden.",
   "footerText": "Wir freuen uns auf einen unvergesslichen Tag mit euch.",
   "locations": [
     {
@@ -86,8 +86,8 @@
       "whatsapp": "https://wa.me/41788932708",
       "tasks": [
         "Unterstützung der Braut vor und während der Hochzeit",
-        "Koordination rund um Musik und Stimmung",
-        "Ansprechperson für persönliche Beiträge"
+        "Koordination rund um Musik",
+        "Ansprechperson für persönliche Beiträge für die Braut"
       ]
     },
     {
@@ -98,8 +98,7 @@
       "whatsapp": "https://wa.me/41791259842",
       "tasks": [
         "Unterstützung des Bräutigams vor und während der Hochzeit",
-        "Koordination mit Dienstleistern vor Ort",
-        "Begleitung organisatorischer Tagespunkte"
+        "Ansprechperson für persönliche Beiträge für den Bräutigam"
       ]
     },
     {
@@ -113,6 +112,19 @@
         "Ansprechperson für organisatorische Gästefragen am Hochzeitstag",
         "Abstimmung mit Location, Trauzeugen und wichtigen Dienstleistern",
         "Unterstützung bei Überraschungen und persönlichen Beiträgen"
+      ]
+    },
+    {
+      "name": "Simon",
+      "role": "Transportkoordinator",
+      "image": "pictures/Simon.png",
+      "phoneDisplay": "+41 79 466 51 49",
+      "phoneRaw": "+41794665149",
+      "whatsapp": "https://wa.me/41794665149",
+      "tasks": [
+        "Organisiert den Transport für Gäste, die mit dem ÖV anreisen",
+        "Koordiniert die Wege von A nach B zwischen den Locations",
+        "Ansprechperson für Transportfragen am Hochzeitstag"
       ]
     }
   ]

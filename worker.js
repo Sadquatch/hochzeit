@@ -188,19 +188,25 @@ function validateRsvpPayload(payload) {
   } else if (cleaned.attendance !== "yes" && cleaned.attendance !== "no") {
     fieldErrors.attendance = "Ungültige Teilnahme-Auswahl.";
   }
-  if (!cleaned.travel_mode) {
-    fieldErrors.travel_mode = "Anreise ist erforderlich.";
-  } else if (cleaned.travel_mode !== "oev" && cleaned.travel_mode !== "auto") {
-    fieldErrors.travel_mode = "Ungültige Anreise-Auswahl.";
-  }
-  if (!cleaned.meal_preference) {
-    fieldErrors.meal_preference = "Menüwahl ist erforderlich.";
-  } else if (
-    cleaned.meal_preference !== "meat" &&
-    cleaned.meal_preference !== "vegetarian" &&
-    cleaned.meal_preference !== "vegan"
-  ) {
-    fieldErrors.meal_preference = "Ungültige Menüwahl.";
+  if (cleaned.attendance === "yes") {
+    if (!cleaned.travel_mode) {
+      fieldErrors.travel_mode = "Anreise ist erforderlich.";
+    } else if (cleaned.travel_mode !== "oev" && cleaned.travel_mode !== "auto") {
+      fieldErrors.travel_mode = "Ungültige Anreise-Auswahl.";
+    }
+
+    if (!cleaned.meal_preference) {
+      fieldErrors.meal_preference = "Menüwahl ist erforderlich.";
+    } else if (
+      cleaned.meal_preference !== "meat" &&
+      cleaned.meal_preference !== "vegetarian" &&
+      cleaned.meal_preference !== "vegan"
+    ) {
+      fieldErrors.meal_preference = "Ungültige Menüwahl.";
+    }
+  } else {
+    cleaned.travel_mode = "";
+    cleaned.meal_preference = "";
   }
 
   enforceMaxLength(cleaned.first_name, 100, "first_name", fieldErrors, "Maximal 100 Zeichen.");

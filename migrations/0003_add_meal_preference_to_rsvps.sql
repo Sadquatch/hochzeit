@@ -1,0 +1,1 @@
+ALTER TABLE rsvps ADD COLUMN meal_preference TEXT NOT NULL DEFAULT '';

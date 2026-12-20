@@ -52,8 +52,8 @@ async function handleRsvpPost(request, env) {
     await env.DB.prepare(
       `INSERT INTO rsvps (
         id, created_at, first_name, last_name, attendance, plus_one_name, allergies,
-        dietary_needs, message, travel_mode, deadline_date, source
-      ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`
+        dietary_needs, message, travel_mode, meal_preference, deadline_date, source
+      ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`
     )
       .bind(
         id,
@@ -66,6 +66,7 @@ async function handleRsvpPost(request, env) {
         cleaned.dietary_needs,
         cleaned.message,
         cleaned.travel_mode,
+        cleaned.meal_preference,
         deadlineDate,
         "web"
       )
@@ -111,6 +112,7 @@ async function handleRsvpExport(request, env, url) {
         last_name,
         attendance,
         travel_mode,
+        meal_preference,
         allergies,
         dietary_needs,
         message
@@ -129,7 +131,8 @@ async function handleRsvpExport(request, env, url) {
     "Nachname",
     "Zusage",
     "Anreise",
-    "Allergien / Unverträglichkeiten & Ernährung",
+    "Menüwahl",
+    "Allergien / Unverträglichkeiten",
     "Nachricht"
   ];
   const csvRows = [headers.join(",")];
@@ -142,6 +145,7 @@ async function handleRsvpExport(request, env, url) {
         row.last_name,
         row.attendance,
         normalizeTravelMode(row.travel_mode),
+        normalizeMealPreference(row.meal_preference),
         dietaryNotes,
         row.message || ""
       ]
@@ -174,6 +178,7 @@ function validateRsvpPayload(payload) {
     last_name: sanitizeString(payload?.last_name),
     attendance: sanitizeString(payload?.attendance),
     travel_mode: sanitizeString(payload?.travel_mode),
+    meal_preference: sanitizeString(payload?.meal_preference),
     dietary_needs: mergedDietaryNotes,
     message: sanitizeString(payload?.message)
   };
@@ -193,6 +198,15 @@ function validateRsvpPayload(payload) {
     fieldErrors.travel_mode = "Anreise ist erforderlich.";
   } else if (cleaned.travel_mode !== "oev" && cleaned.travel_mode !== "auto") {
     fieldErrors.travel_mode = "Ungültige Anreise-Auswahl.";
+  }
+  if (!cleaned.meal_preference) {
+    fieldErrors.meal_preference = "Menüwahl ist erforderlich.";
+  } else if (
+    cleaned.meal_preference !== "meat" &&
+    cleaned.meal_preference !== "vegetarian" &&
+    cleaned.meal_preference !== "vegan"
+  ) {
+    fieldErrors.meal_preference = "Ungültige Menüwahl.";
   }
 
   enforceMaxLength(cleaned.first_name, 100, "first_name", fieldErrors, "Maximal 100 Zeichen.");
@@ -253,6 +267,19 @@ function normalizeTravelMode(value) {
   }
   if (value === "auto") {
     return "Auto";
+  }
+  return "";
+}
+
+function normalizeMealPreference(value) {
+  if (value === "meat") {
+    return "Fleisch";
+  }
+  if (value === "vegetarian") {
+    return "Vegetarisch";
+  }
+  if (value === "vegan") {
+    return "Vegan";
   }
   return "";
 }

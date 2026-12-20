@@ -4,7 +4,7 @@ const form = document.getElementById("rsvp-form");
 const submitButton = document.getElementById("submit-btn");
 const formStatus = document.getElementById("form-status");
 
-const requiredFields = ["first_name", "last_name", "attendance", "travel_mode"];
+const requiredFields = ["first_name", "last_name", "attendance", "travel_mode", "meal_preference"];
 
 function setFormStatus(message, type) {
   formStatus.textContent = message;
@@ -49,6 +49,7 @@ function collectPayload() {
     last_name: (data.get("last_name") || "").toString().trim(),
     attendance: (data.get("attendance") || "").toString().trim(),
     travel_mode: (data.get("travel_mode") || "").toString().trim(),
+    meal_preference: (data.get("meal_preference") || "").toString().trim(),
     dietary_notes: (data.get("dietary_notes") || "").toString().trim(),
     message: (data.get("message") || "").toString().trim()
   };
@@ -66,6 +67,14 @@ function validatePayload(payload) {
   }
   if (payload.travel_mode && payload.travel_mode !== "oev" && payload.travel_mode !== "auto") {
     errors.travel_mode = "Bitte ÖV oder Auto auswählen.";
+  }
+  if (
+    payload.meal_preference &&
+    payload.meal_preference !== "meat" &&
+    payload.meal_preference !== "vegetarian" &&
+    payload.meal_preference !== "vegan"
+  ) {
+    errors.meal_preference = "Bitte Fleisch, Vegetarisch oder Vegan auswählen.";
   }
   if (payload.first_name.length > 100) {
     errors.first_name = "Bitte maximal 100 Zeichen verwenden.";

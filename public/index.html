@@ -105,8 +105,25 @@
             <p class="field-error" id="error-travel_mode" aria-live="polite"></p>
           </fieldset>
 
+          <fieldset class="field-group">
+            <legend>Menüwahl *</legend>
+            <label class="inline-option">
+              <input type="radio" name="meal_preference" value="meat" required>
+              Fleisch
+            </label>
+            <label class="inline-option">
+              <input type="radio" name="meal_preference" value="vegetarian" required>
+              Vegetarisch
+            </label>
+            <label class="inline-option">
+              <input type="radio" name="meal_preference" value="vegan" required>
+              Vegan
+            </label>
+            <p class="field-error" id="error-meal_preference" aria-live="polite"></p>
+          </fieldset>
+
           <div class="field-group">
-            <label for="dietary_notes">Allergien / Unverträglichkeiten &amp; besondere Ernährungsbedürfnisse</label>
+            <label for="dietary_notes">Allergien / Unverträglichkeiten</label>
             <textarea id="dietary_notes" name="dietary_notes" rows="4"></textarea>
             <p class="field-error" id="error-dietary_notes" aria-live="polite"></p>
           </div>

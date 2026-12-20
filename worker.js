@@ -46,14 +46,13 @@ async function handleRsvpPost(request, env) {
 
   const id = crypto.randomUUID();
   const createdAt = new Date().toISOString();
-  const deadlineDate = "2027-02-12";
 
   try {
     await env.DB.prepare(
       `INSERT INTO rsvps (
-        id, created_at, first_name, last_name, attendance, plus_one_name, allergies,
-        dietary_needs, message, travel_mode, meal_preference, deadline_date, source
-      ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`
+        id, created_at, first_name, last_name, attendance, dietary_needs,
+        message, travel_mode, meal_preference, source
+      ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`
     )
       .bind(
         id,
@@ -61,13 +60,10 @@ async function handleRsvpPost(request, env) {
         cleaned.first_name,
         cleaned.last_name,
         cleaned.attendance,
-        "",
-        "",
         cleaned.dietary_needs,
         cleaned.message,
         cleaned.travel_mode,
         cleaned.meal_preference,
-        deadlineDate,
         "web"
       )
       .run();
@@ -113,7 +109,6 @@ async function handleRsvpExport(request, env, url) {
         attendance,
         travel_mode,
         meal_preference,
-        allergies,
         dietary_needs,
         message
       FROM rsvps
@@ -137,7 +132,6 @@ async function handleRsvpExport(request, env, url) {
   ];
   const csvRows = [headers.join(",")];
   for (const row of rows) {
-    const dietaryNotes = combineDietaryNotes(row);
     csvRows.push(
       [
         row.created_at,
@@ -146,7 +140,7 @@ async function handleRsvpExport(request, env, url) {
         row.attendance,
         normalizeTravelMode(row.travel_mode),
         normalizeMealPreference(row.meal_preference),
-        dietaryNotes,
+        row.dietary_needs || "",
         row.message || ""
       ]
         .map(csvEscape)
@@ -250,15 +244,6 @@ function csvEscape(value) {
   const text = String(value ?? "");
   const escaped = text.replaceAll('"', '""');
   return `"${escaped}"`;
-}
-
-function combineDietaryNotes(row) {
-  const allergies = sanitizeString(row?.allergies);
-  const dietaryNeeds = sanitizeString(row?.dietary_needs);
-  if (allergies && dietaryNeeds) {
-    return `${allergies} | ${dietaryNeeds}`;
-  }
-  return allergies || dietaryNeeds || "";
 }
 
 function normalizeTravelMode(value) {

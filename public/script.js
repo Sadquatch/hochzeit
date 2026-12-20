@@ -490,6 +490,46 @@ function setupMobileNav() {
   });
 }
 
+function setupSaveTheDateDownload() {
+  const saveDateButton = document.getElementById("save-date-btn");
+  if (!saveDateButton) {
+    return;
+  }
+
+  saveDateButton.addEventListener("click", () => {
+    const now = new Date();
+    const dtStamp = now.toISOString().replaceAll("-", "").replaceAll(":", "").replace(/\.\d{3}Z$/, "Z");
+    const uid = `save-the-date-20270612-${crypto.randomUUID()}@kuenzis-hochzeit.ch`;
+    const icsLines = [
+      "BEGIN:VCALENDAR",
+      "VERSION:2.0",
+      "PRODID:-//Künzis Hochzeit//DE",
+      "CALSCALE:GREGORIAN",
+      "METHOD:PUBLISH",
+      "BEGIN:VEVENT",
+      `UID:${uid}`,
+      `DTSTAMP:${dtStamp}`,
+      "DTSTART;VALUE=DATE:20270612",
+      "DTEND;VALUE=DATE:20270613",
+      "SUMMARY:Save the Date – Hochzeit Nathalie & Dominic",
+      "DESCRIPTION:Wir heiraten am 12.06.2027 und freuen uns auf euch.",
+      "LOCATION:Leissigen / Spiez",
+      "END:VEVENT",
+      "END:VCALENDAR"
+    ];
+    const icsContent = `${icsLines.join("\r\n")}\r\n`;
+    const blob = new Blob([icsContent], { type: "text/calendar;charset=utf-8" });
+    const downloadUrl = URL.createObjectURL(blob);
+    const link = document.createElement("a");
+    link.href = downloadUrl;
+    link.download = "save-the-date-kuenzis-hochzeit-2027.ics";
+    document.body.appendChild(link);
+    link.click();
+    link.remove();
+    URL.revokeObjectURL(downloadUrl);
+  });
+}
+
 async function initContent() {
   try {
     const response = await fetch(CONTENT_PATH, { cache: "no-cache" });
@@ -544,3 +584,4 @@ setupSectionHighlight();
 setupMobileNav();
 setupAttendanceFieldVisibility();
 launchConfettiOnLoad();
+setupSaveTheDateDownload();

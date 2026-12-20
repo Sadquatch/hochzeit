@@ -146,6 +146,13 @@ h3 {
   max-width: 70ch;
 }
 
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  margin-top: 0.6rem;
+}
+
 .hero-image-wrap {
   position: relative;
   border-radius: var(--radius);
@@ -189,7 +196,6 @@ button {
 .btn-primary {
   display: inline-block;
   text-decoration: none;
-  margin-top: 0.6rem;
 }
 
 .btn-primary:hover,

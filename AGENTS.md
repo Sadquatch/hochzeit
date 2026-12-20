@@ -4,7 +4,7 @@ Bei **jeder** Änderung an RSVP-Datenmodell, Feldern, Validierung oder Export gi
 
 1. **Code & Schema zusammen anpassen**
    - `worker.js` (POST/Export/Validierung)
-   - Frontend (`index.html`, `script.js`, ggf. `public/*`)
+   - Frontend (`public/index.html`, `public/script.js`, `public/styles.css`, `public/content/*`, `public/pictures/*`)
    - neue Migration unter `migrations/*.sql`
 
 2. **Cloudflare synchronisieren**

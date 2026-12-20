@@ -1,20 +1,21 @@
 # Hochzeitswebseite
 
-Onepager für die Hochzeit von Nathalie Buchser & Dominic Künzi mit:
+Onepager für die Hochzeit von Nathalie & Dominic mit:
 
-- Sektionen für Start, Locations, Tagesablauf, RSVP, Infos, Team
-- zentraler Inhaltskonfiguration über `content/site-content.json`
+- Sektionen für Start, Anmeldung, Infos, Locations, Team
+- zentraler Inhaltskonfiguration über `public/content/site-content.json`
 - RSVP-API mit Cloudflare Worker + D1
 - CSV-Export über geschützten Endpunkt
 
 ## Struktur
 
-- `index.html` – Seitenstruktur (Onepager)
-- `styles.css` – Designsystem (Creme/Salbei/Gold, responsive)
-- `script.js` – Rendering aus Content-JSON, Nav-Highlight, RSVP-Clientlogik
-- `content/site-content.json` – alle editierbaren Inhalte
+- `public/index.html` – Seitenstruktur (Onepager)
+- `public/styles.css` – Designsystem (Creme/Salbei/Gold, responsive)
+- `public/script.js` – Rendering aus Content-JSON, Nav-Highlight, Formularlogik
+- `public/content/site-content.json` – alle editierbaren Inhalte
+- `public/pictures/*` – Bilder
 - `worker.js` – API (`POST /api/rsvp`, `GET /api/rsvp/export.csv`)
-- `migrations/0001_create_rsvps.sql` – D1-Schema
+- `migrations/*.sql` – D1-Schema/Migrationen
 
 ## Lokal starten
 

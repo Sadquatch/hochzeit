@@ -13,10 +13,9 @@
   <header class="site-header">
     <nav class="site-nav" aria-label="Hauptnavigation">
       <a href="#start" class="nav-link">Startseite</a>
-      <a href="#locations" class="nav-link">Locations</a>
-      <a href="#ablauf" class="nav-link">Tagesablauf</a>
-      <a href="#rsvp" class="nav-link">Rückmeldung</a>
+      <a href="#rsvp" class="nav-link">Anmeldung</a>
       <a href="#infos" class="nav-link">Infos</a>
+      <a href="#locations" class="nav-link">Locations</a>
       <a href="#team" class="nav-link">Trauzeugen &amp; Tätschmeisterin</a>
     </nav>
   </header>
@@ -31,6 +30,8 @@
           <p id="hero-text" class="lead">
             Wir freuen uns von Herzen, diesen besonderen Tag mit euch zu feiern. Auf dieser Webseite findet ihr alle wichtigen Informationen rund um unsere Hochzeit.
           </p>
+          <p id="hero-deadline-note" class="lead"></p>
+          <p id="hero-hotel-note" class="lead"></p>
           <a href="#rsvp" class="btn-primary">Zu- oder Absage</a>
         </div>
         <div class="hero-image-wrap">
@@ -44,27 +45,10 @@
       </div>
     </section>
 
-    <section id="locations" class="section">
-      <div class="container">
-        <h2>Locations</h2>
-        <p id="locations-intro" class="section-intro"></p>
-        <div id="location-cards" class="card-grid"></div>
-      </div>
-    </section>
-
-    <section id="ablauf" class="section section-muted">
-      <div class="container">
-        <h2>Tagesablauf</h2>
-        <p id="timeline-intro" class="section-intro"></p>
-        <ol id="timeline-list" class="timeline"></ol>
-      </div>
-    </section>
-
     <section id="rsvp" class="section">
       <div class="container">
-        <h2>Rückmeldung</h2>
+        <h2>Anmeldung</h2>
         <p id="rsvp-intro" class="section-intro"></p>
-        <p class="deadline" id="rsvp-deadline"></p>
 
         <form id="rsvp-form" novalidate>
           <div class="field-group">
@@ -134,7 +118,7 @@
             <p class="field-error" id="error-message" aria-live="polite"></p>
           </div>
 
-          <button type="submit" id="submit-btn">Rückmeldung senden</button>
+          <button type="submit" id="submit-btn">Anmeldung senden</button>
         </form>
 
         <p id="form-status" aria-live="polite" class="status-text"></p>
@@ -145,6 +129,10 @@
       <div class="container">
         <h2>Infos</h2>
         <article class="info-card">
+          <h3>Webseiten-Update</h3>
+          <p id="update-note-text"></p>
+        </article>
+        <article class="info-card">
           <h3>Hochzeit ohne Kinder</h3>
           <p id="no-kids-text"></p>
         </article>
@@ -152,6 +140,14 @@
           <h3>Dresscode</h3>
           <p id="dresscode-text"></p>
         </article>
+      </div>
+    </section>
+
+    <section id="locations" class="section">
+      <div class="container">
+        <h2>Locations</h2>
+        <p id="locations-intro" class="section-intro"></p>
+        <div id="location-cards" class="card-grid"></div>
       </div>
     </section>
 

@@ -69,14 +69,14 @@ async function handleRsvpPost(request, env) {
       .run();
   } catch (error) {
     console.error("RSVP insert failed", error);
-    return jsonResponse({ error: "Rückmeldung konnte nicht gespeichert werden." }, 500);
+    return jsonResponse({ error: "Anmeldung konnte nicht gespeichert werden." }, 500);
   }
 
   return jsonResponse(
     {
       success: true,
       id,
-      message: "Vielen Dank für eure Rückmeldung – wir haben sie erfolgreich erhalten."
+      message: "Vielen Dank für eure Anmeldung – wir haben sie erfolgreich erhalten."
     },
     201
   );

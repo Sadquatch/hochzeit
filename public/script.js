@@ -101,7 +101,7 @@ async function submitRsvp(payload) {
   });
   const data = await response.json().catch(() => ({}));
   if (!response.ok) {
-    const error = new Error(data.error || "Die Rückmeldung konnte nicht gesendet werden.");
+    const error = new Error(data.error || "Die Anmeldung konnte nicht gesendet werden.");
     error.fieldErrors = data.fieldErrors || {};
     throw error;
   }
@@ -109,21 +109,32 @@ async function submitRsvp(payload) {
 }
 
 function mapSectionText(content) {
-  document.getElementById("hero-couple").textContent = content.coupleNames;
-  document.getElementById("hero-date").textContent = content.weddingDateLabel;
-  document.getElementById("hero-text").textContent = content.heroText;
-  document.getElementById("locations-intro").textContent = content.locationsIntro;
-  document.getElementById("timeline-intro").textContent = content.timelineIntro;
-  document.getElementById("rsvp-intro").textContent = content.rsvpIntro;
-  document.getElementById("rsvp-deadline").textContent = `Rückmeldung bis ${content.rsvpDeadline}.`;
-  document.getElementById("no-kids-text").textContent = content.noKidsText;
-  document.getElementById("dresscode-text").textContent = content.dresscodeText;
-  document.getElementById("team-intro").textContent = content.teamIntro;
-  document.getElementById("footer-text").textContent = content.footerText;
+  setText("hero-couple", content.coupleNames);
+  setText("hero-date", content.weddingDateLabel);
+  setText("hero-text", content.heroText);
+  setText("hero-deadline-note", content.heroDeadlineNote);
+  setText("hero-hotel-note", content.heroHotelNote);
+  setText("locations-intro", content.locationsIntro);
+  setText("rsvp-intro", content.rsvpIntro);
+  setText("update-note-text", content.updateNoteText);
+  setText("no-kids-text", content.noKidsText);
+  setText("dresscode-text", content.dresscodeText);
+  setText("team-intro", content.teamIntro);
+  setText("footer-text", content.footerText);
+}
+
+function setText(id, value) {
+  const el = document.getElementById(id);
+  if (el) {
+    el.textContent = value || "";
+  }
 }
 
 function renderLocations(content) {
   const root = document.getElementById("location-cards");
+  if (!root) {
+    return;
+  }
   root.innerHTML = "";
   for (const location of content.locations) {
     const card = document.createElement("article");
@@ -140,26 +151,11 @@ function renderLocations(content) {
   }
 }
 
-function renderTimeline(content) {
-  const root = document.getElementById("timeline-list");
-  root.innerHTML = "";
-  for (const step of content.timeline) {
-    const li = document.createElement("li");
-    li.className = "timeline-item";
-    li.innerHTML = `
-      <div class="timeline-row">
-        <span>${step.icon}</span>
-        <h3>${step.title}</h3>
-      </div>
-      <p class="timeline-time">${step.time || "--:--"}</p>
-      <p>${step.description}</p>
-    `;
-    root.appendChild(li);
-  }
-}
-
 function renderTeam(content) {
   const root = document.getElementById("team-cards");
+  if (!root) {
+    return;
+  }
   root.innerHTML = "";
   for (const member of content.team) {
     const tasks = member.tasks.map((task) => `<li>${task}</li>`).join("");
@@ -212,7 +208,6 @@ async function initContent() {
     const content = await response.json();
     mapSectionText(content);
     renderLocations(content);
-    renderTimeline(content);
     renderTeam(content);
   } catch (error) {
     console.error(error);
@@ -239,7 +234,7 @@ form.addEventListener("submit", async (event) => {
   try {
     const result = await submitRsvp(payload);
     setFormStatus(
-      result.message || "Vielen Dank für eure Rückmeldung – wir haben sie erfolgreich erhalten.",
+      result.message || "Vielen Dank für eure Anmeldung – wir haben sie erfolgreich erhalten.",
       "success"
     );
     form.reset();
@@ -249,7 +244,7 @@ form.addEventListener("submit", async (event) => {
     setFormStatus(error.message || "Senden fehlgeschlagen. Bitte später nochmals versuchen.", "error");
   } finally {
     submitButton.disabled = false;
-    submitButton.textContent = "Rückmeldung senden";
+    submitButton.textContent = "Anmeldung senden";
   }
 });
 

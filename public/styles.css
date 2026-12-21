@@ -373,8 +373,9 @@ textarea {
 
 .status-text {
   margin-top: 0.95rem;
-  font-weight: 600;
-  font-size: 1.12rem;
+  font-weight: 700;
+  font-size: 1.3rem;
+  line-height: 1.5;
   min-height: 1.3rem;
 }
 

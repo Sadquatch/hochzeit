@@ -11,8 +11,14 @@ const inviteType = getInviteTypeFromUrl();
 
 function getInviteTypeFromUrl() {
   const params = new URLSearchParams(window.location.search);
-  const value = (params.get("invite") || "").trim().toLowerCase();
-  if (value === INVITE_TYPE_CEREMONY) {
+  const rawValue = (params.get("invite") || "").trim().toLowerCase();
+  const normalized = rawValue.replaceAll("-", "").replaceAll("_", "").replaceAll(" ", "");
+
+  if (
+    normalized === INVITE_TYPE_CEREMONY ||
+    normalized.startsWith(INVITE_TYPE_CEREMONY) ||
+    normalized === "apero"
+  ) {
     return INVITE_TYPE_CEREMONY;
   }
   return INVITE_TYPE_FULL;
@@ -27,6 +33,13 @@ function setFormStatus(message, type) {
   if (type === "error") {
     formStatus.classList.add("status-error");
   }
+}
+
+function scrollToFormStatus() {
+  if (!formStatus) {
+    return;
+  }
+  formStatus.scrollIntoView({ behavior: "smooth", block: "center" });
 }
 
 function clearErrors() {
@@ -75,11 +88,16 @@ function validatePayload(payload) {
       errors[field] = "Dieses Feld ist erforderlich.";
     }
   }
+  const travelGroup = document.getElementById("travel-mode-group");
+  const mealGroup = document.getElementById("meal-preference-group");
+  const travelIsVisible = !!travelGroup && !travelGroup.classList.contains("is-hidden");
+  const mealIsVisible = !!mealGroup && !mealGroup.classList.contains("is-hidden");
+
   const isAttending = payload.attendance === "yes";
-  if (isAttending && !payload.travel_mode) {
+  if (isAttending && travelIsVisible && !payload.travel_mode) {
     errors.travel_mode = "Dieses Feld ist erforderlich.";
   }
-  if (isAttending && inviteType === INVITE_TYPE_FULL && !payload.meal_preference) {
+  if (isAttending && mealIsVisible && !payload.meal_preference) {
     errors.meal_preference = "Dieses Feld ist erforderlich.";
   }
   if (payload.attendance && payload.attendance !== "yes" && payload.attendance !== "no") {
@@ -150,7 +168,7 @@ function applyInviteTypeCopy(content) {
     setText(
       "rsvp-intro",
       content.rsvpIntroCeremony ||
-        "Ihr seid zur Trauung und zum Apéro eingeladen. Bitte gebt uns Bescheid, ob ihr dabei seid."
+        "Ihr seid zur Trauung und zum Sektempfang eingeladen. Bitte gebt uns Bescheid, ob ihr dabei seid."
     );
     setText(
       "locations-intro",
@@ -604,6 +622,7 @@ form.addEventListener("submit", async (event) => {
   if (Object.keys(localErrors).length > 0) {
     Object.entries(localErrors).forEach(([field, message]) => setFieldError(field, message));
     setFormStatus("Bitte korrigiert die markierten Felder.", "error");
+    scrollToFormStatus();
     return;
   }
 
@@ -616,12 +635,14 @@ form.addEventListener("submit", async (event) => {
       result.message || "Vielen Dank für eure Anmeldung – wir haben sie erfolgreich erhalten.",
       "success"
     );
+    scrollToFormStatus();
     form.reset();
     toggleAttendanceDependentFields();
   } catch (error) {
     const fieldErrors = error.fieldErrors || {};
     Object.entries(fieldErrors).forEach(([field, message]) => setFieldError(field, message));
     setFormStatus(error.message || "Senden fehlgeschlagen. Bitte später nochmals versuchen.", "error");
+    scrollToFormStatus();
   } finally {
     submitButton.disabled = false;
     submitButton.textContent = "Anmeldung senden";

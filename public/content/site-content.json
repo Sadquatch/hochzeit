@@ -6,11 +6,11 @@
   "heroDeadlineNote": "Bitte gebt uns bis spätestens 31.01.2027 eure Zu- oder Absage.",
   "hotelNoteText": "Falls ihr eine Übernachtung braucht: Im Hotel Seegarten Marina in Spiez haben wir ein Kontingent. Ihr könnt dort auf eigene Kosten ein Zimmer reservieren.",
   "locationsIntro": "Damit ihr entspannt ankommt, findet ihr hier alle Infos zu unseren beiden Locations.",
-  "locationsIntroCeremony": "Damit ihr entspannt ankommt, findet ihr hier alle Infos zu eurer Einladung: Trauung und Apéro.",
+  "locationsIntroCeremony": "Damit ihr entspannt ankommt, findet ihr hier alle Infos zu eurer Einladung: Trauung und Sektempfang.",
   "timelineIntro": "Unser Tag ist mit viel Liebe geplant. Die definitiven Uhrzeiten ergänzen wir, sobald alles final ist.",
   "rsvpIntro": "Bitte gebt uns bis spätestens 31.01.2027 Bescheid, ob ihr mit uns feiern könnt.",
-  "rsvpIntroFull": "Bitte gebt uns bis spätestens 31.01.2027 Bescheid, ob ihr bei Trauung, Apéro und Festessen mit uns feiern könnt.",
-  "rsvpIntroCeremony": "Bitte gebt uns bis spätestens 31.01.2027 Bescheid, ob ihr bei der Trauung und beim Apéro dabei seid.",
+  "rsvpIntroFull": "Bitte gebt uns bis spätestens 31.01.2027 Bescheid, ob ihr bei Trauung, Sektempfang und Festessen mit uns feiern könnt.",
+  "rsvpIntroCeremony": "Bitte gebt uns bis spätestens 31.01.2027 Bescheid, ob ihr bei der Trauung und beim Sektempfang dabei seid.",
   "updateNoteText": "Tagesablauf und weitere Infos folgen bis spätestens 30.04.2027.",
   "noKidsText": "Wir möchten unseren besonderen Tag im Kreis der Erwachsenen feiern und bitten euch deshalb, ohne Kinder zu kommen. Wir hoffen auf euer Verständnis und freuen uns darauf, gemeinsam mit euch einen unvergesslichen Tag zu verbringen.",
   "dresscodeText": "Festlich und ganz ihr selbst – tragt, worin ihr euch wohlfühlt und gerne mit uns feiert.",
@@ -46,7 +46,7 @@
       "description": "Feierliche Zeremonie in der Kirche Leissigen."
     },
     {
-      "title": "Apéro",
+      "title": "Sektempfang",
       "time": "--:--",
       "icon": "✦",
       "description": "Anstossen und Zeit für erste Gespräche."

@@ -289,9 +289,9 @@ function normalizeMealPreference(value) {
 
 function normalizeInviteType(value) {
   if (value === "ceremony") {
-    return "Trauung & Sektempfang";
+    return "Sekt";
   }
-  return "Trauung, Sektempfang & Fest";
+  return "Fest";
 }
 
 function jsonResponse(payload, status) {

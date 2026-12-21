@@ -42,13 +42,23 @@ Danach ist die Seite über Wrangler lokal erreichbar; das Formular sendet an `/a
 ## API
 
 - `POST /api/rsvp`
-  - erwartet JSON mit `first_name`, `last_name`, `attendance` (`yes`/`no`)
-  - `travel_mode` (`oev`/`auto`) und `meal_preference` (`meat`/`vegetarian`/`vegan`) sind nur bei `attendance = "yes"` erforderlich
+  - erwartet JSON mit `first_name`, `last_name`, `attendance` (`yes`/`no`) und `invite_type` (`full`/`ceremony`)
+  - `travel_mode` (`oev`/`auto`) ist nur bei `attendance = "yes"` erforderlich
+  - `meal_preference` (`meat`/`vegetarian`/`vegan`) ist nur bei `attendance = "yes"` und `invite_type = "full"` erforderlich
   - optional: `dietary_notes`, `message`
   - validiert serverseitig und speichert in D1
 - `GET /api/rsvp/export.csv`
   - Zugriff nur mit `Authorization: Bearer <token>` oder `?token=<token>`
   - liefert CSV-Download mit allen RSVP-Einträgen
+
+## Einladungs-Typen per URL
+
+Die gleiche Website kann in zwei Modi geöffnet werden:
+
+- `/?invite=full` → Einladung für Trauung, Apéro und Festessen
+- `/?invite=ceremony` → Einladung für Trauung und Apéro
+
+Der Modus steuert die sichtbaren Inhalte und die RSVP-Validierung.
 
 ## Google Sheets Automatisierung
 

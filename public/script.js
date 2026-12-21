@@ -5,6 +5,18 @@ const submitButton = document.getElementById("submit-btn");
 const formStatus = document.getElementById("form-status");
 
 const baseRequiredFields = ["first_name", "last_name", "attendance"];
+const INVITE_TYPE_FULL = "full";
+const INVITE_TYPE_CEREMONY = "ceremony";
+const inviteType = getInviteTypeFromUrl();
+
+function getInviteTypeFromUrl() {
+  const params = new URLSearchParams(window.location.search);
+  const value = (params.get("invite") || "").trim().toLowerCase();
+  if (value === INVITE_TYPE_CEREMONY) {
+    return INVITE_TYPE_CEREMONY;
+  }
+  return INVITE_TYPE_FULL;
+}
 
 function setFormStatus(message, type) {
   formStatus.textContent = message;
@@ -51,7 +63,8 @@ function collectPayload() {
     travel_mode: (data.get("travel_mode") || "").toString().trim(),
     meal_preference: (data.get("meal_preference") || "").toString().trim(),
     dietary_notes: (data.get("dietary_notes") || "").toString().trim(),
-    message: (data.get("message") || "").toString().trim()
+    message: (data.get("message") || "").toString().trim(),
+    invite_type: inviteType
   };
 }
 
@@ -66,7 +79,7 @@ function validatePayload(payload) {
   if (isAttending && !payload.travel_mode) {
     errors.travel_mode = "Dieses Feld ist erforderlich.";
   }
-  if (isAttending && !payload.meal_preference) {
+  if (isAttending && inviteType === INVITE_TYPE_FULL && !payload.meal_preference) {
     errors.meal_preference = "Dieses Feld ist erforderlich.";
   }
   if (payload.attendance && payload.attendance !== "yes" && payload.attendance !== "no") {
@@ -127,8 +140,28 @@ function mapSectionText(content) {
   setText("dresscode-text", content.dresscodeText);
   setText("team-intro", content.teamIntro);
   setText("footer-text", content.footerText);
+  applyInviteTypeCopy(content);
   emphasizeDateInElement("hero-deadline-note", content.rsvpDeadline);
   emphasizeDateInElement("rsvp-intro", content.rsvpDeadline);
+}
+
+function applyInviteTypeCopy(content) {
+  if (inviteType === INVITE_TYPE_CEREMONY) {
+    setText(
+      "rsvp-intro",
+      content.rsvpIntroCeremony ||
+        "Ihr seid zur Trauung und zum Apéro eingeladen. Bitte gebt uns Bescheid, ob ihr dabei seid."
+    );
+    setText(
+      "locations-intro",
+      content.locationsIntroCeremony ||
+        "Für eure Einladung relevant sind die Infos zur Trauung in Leissigen."
+    );
+    return;
+  }
+
+  setText("rsvp-intro", content.rsvpIntroFull || content.rsvpIntro);
+  setText("locations-intro", content.locationsIntro);
 }
 
 function setText(id, value) {
@@ -184,24 +217,30 @@ function clearFieldError(fieldName) {
 function toggleAttendanceDependentFields() {
   const attendanceValue = form.elements.attendance.value;
   const isAttending = attendanceValue === "yes";
+  const showMealAndDietary = isAttending && inviteType === INVITE_TYPE_FULL;
   const travelGroup = document.getElementById("travel-mode-group");
   const mealGroup = document.getElementById("meal-preference-group");
   const dietaryGroup = document.getElementById("dietary-notes-group");
 
-  [travelGroup, mealGroup, dietaryGroup].forEach((group) => {
-    if (!group) {
-      return;
-    }
-    group.classList.toggle("is-hidden", !isAttending);
-    group.setAttribute("aria-hidden", String(!isAttending));
-  });
+  if (travelGroup) {
+    travelGroup.classList.toggle("is-hidden", !isAttending);
+    travelGroup.setAttribute("aria-hidden", String(!isAttending));
+  }
+  if (mealGroup) {
+    mealGroup.classList.toggle("is-hidden", !showMealAndDietary);
+    mealGroup.setAttribute("aria-hidden", String(!showMealAndDietary));
+  }
+  if (dietaryGroup) {
+    dietaryGroup.classList.toggle("is-hidden", !showMealAndDietary);
+    dietaryGroup.setAttribute("aria-hidden", String(!showMealAndDietary));
+  }
 
   setRadioGroupRequired("travel_mode", isAttending);
-  setRadioGroupRequired("meal_preference", isAttending);
+  setRadioGroupRequired("meal_preference", showMealAndDietary);
 
-  if (!isAttending) {
+  if (!isAttending || !showMealAndDietary) {
     const travelRadios = form.elements.travel_mode;
-    if (travelRadios instanceof RadioNodeList) {
+    if (!isAttending && travelRadios instanceof RadioNodeList) {
       Array.from(travelRadios).forEach((radio) => {
         radio.checked = false;
         radio.classList.remove("input-error");
@@ -214,7 +253,9 @@ function toggleAttendanceDependentFields() {
         radio.classList.remove("input-error");
       });
     }
-    clearFieldError("travel_mode");
+    if (!isAttending) {
+      clearFieldError("travel_mode");
+    }
     clearFieldError("meal_preference");
     form.elements.dietary_notes.value = "";
     form.elements.dietary_notes.classList.remove("input-error");
@@ -361,7 +402,14 @@ function renderLocations(content) {
     return;
   }
   root.innerHTML = "";
-  for (const location of content.locations) {
+  const filteredLocations = content.locations.filter((location) => {
+    if (!Array.isArray(location.inviteTypes) || location.inviteTypes.length === 0) {
+      return true;
+    }
+    return location.inviteTypes.includes(inviteType);
+  });
+
+  for (const location of filteredLocations) {
     const card = document.createElement("article");
     card.className = "card";
     card.innerHTML = `
@@ -569,6 +617,7 @@ form.addEventListener("submit", async (event) => {
       "success"
     );
     form.reset();
+    toggleAttendanceDependentFields();
   } catch (error) {
     const fieldErrors = error.fieldErrors || {};
     Object.entries(fieldErrors).forEach(([field, message]) => setFieldError(field, message));

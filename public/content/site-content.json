@@ -6,8 +6,11 @@
   "heroDeadlineNote": "Bitte gebt uns bis spätestens 31.01.2027 eure Zu- oder Absage.",
   "hotelNoteText": "Falls ihr eine Übernachtung braucht: Im Hotel Seegarten Marina in Spiez haben wir ein Kontingent. Ihr könnt dort auf eigene Kosten ein Zimmer reservieren.",
   "locationsIntro": "Damit ihr entspannt ankommt, findet ihr hier alle Infos zu unseren beiden Locations.",
+  "locationsIntroCeremony": "Damit ihr entspannt ankommt, findet ihr hier alle Infos zu eurer Einladung: Trauung und Apéro.",
   "timelineIntro": "Unser Tag ist mit viel Liebe geplant. Die definitiven Uhrzeiten ergänzen wir, sobald alles final ist.",
   "rsvpIntro": "Bitte gebt uns bis spätestens 31.01.2027 Bescheid, ob ihr mit uns feiern könnt.",
+  "rsvpIntroFull": "Bitte gebt uns bis spätestens 31.01.2027 Bescheid, ob ihr bei Trauung, Apéro und Festessen mit uns feiern könnt.",
+  "rsvpIntroCeremony": "Bitte gebt uns bis spätestens 31.01.2027 Bescheid, ob ihr bei der Trauung und beim Apéro dabei seid.",
   "updateNoteText": "Tagesablauf und weitere Infos folgen bis spätestens 30.04.2027.",
   "noKidsText": "Wir möchten unseren besonderen Tag im Kreis der Erwachsenen feiern und bitten euch deshalb, ohne Kinder zu kommen. Wir hoffen auf euer Verständnis und freuen uns darauf, gemeinsam mit euch einen unvergesslichen Tag zu verbringen.",
   "dresscodeText": "Festlich und ganz ihr selbst – tragt, worin ihr euch wohlfühlt und gerne mit uns feiert.",
@@ -18,12 +21,14 @@
       "title": "Trauung – Kirche Leissigen am Thunersee",
       "address": "Läntiweg 2, 3706 Leissigen",
       "mapLink": "https://www.google.com/maps/place/Kirche+Leissigen/@46.6549269,7.7727913,17z/data=!3m1!4b1!4m6!3m5!1s0x478fa5f24147b733:0xb337185455c35ca0!8m2!3d46.6549269!4d7.7727913!16s%2Fg%2F11gh4j6053?entry=ttu&g_ep=EgoyMDI2MTIxNi4wIKXMDSoASAFQAw%3D%3D",
+      "inviteTypes": ["full", "ceremony"],
       "travelHint": "Die Kirche erreicht ihr gut mit Auto oder ÖV. Parkmöglichkeiten gibt es beim Restaurant Kreuz in Leissigen."
     },
     {
       "title": "Fest & Abendessen – Loube Spiez",
       "address": "Industriestrasse 30, 3700 Spiez BE",
       "mapLink": "https://www.google.com/maps/place/Loube+Spiez/@46.693847,7.6449935,17z/data=!3m1!4b1!4m6!3m5!1s0x478fad1bf9f78187:0x66ed41eaa518213b!8m2!3d46.693847!4d7.6475684!16s%2Fg%2F11kx5cwynh?entry=ttu&g_ep=EgoyMDI2MTIxNi4wIKXMDSoASAFQAw%3D%3D",
+      "inviteTypes": ["full"],
       "travelHint": "Die Loube ist mit dem Auto gut erreichbar, Parkmöglichkeiten gibt es direkt bei der Loube. Wenn ihr mit dem ÖV anreist und für den Transfer einen Fahrdienst braucht, meldet euch bitte beim Transportkoordinator Simon."
     }
   ],

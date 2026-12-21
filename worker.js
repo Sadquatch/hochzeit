@@ -51,8 +51,8 @@ async function handleRsvpPost(request, env) {
     await env.DB.prepare(
       `INSERT INTO rsvps (
         id, created_at, first_name, last_name, attendance, dietary_needs,
-        message, travel_mode, meal_preference, source
-      ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`
+        message, travel_mode, meal_preference, invite_type, source
+      ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`
     )
       .bind(
         id,
@@ -64,6 +64,7 @@ async function handleRsvpPost(request, env) {
         cleaned.message,
         cleaned.travel_mode,
         cleaned.meal_preference,
+        cleaned.invite_type,
         "web"
       )
       .run();
@@ -109,6 +110,7 @@ async function handleRsvpExport(request, env, url) {
         attendance,
         travel_mode,
         meal_preference,
+        invite_type,
         dietary_needs,
         message
       FROM rsvps
@@ -125,6 +127,7 @@ async function handleRsvpExport(request, env, url) {
     "Vorname",
     "Nachname",
     "Zusage",
+    "Einladungstyp",
     "Anreise",
     "Menüwahl",
     "Allergien / Unverträglichkeiten",
@@ -138,6 +141,7 @@ async function handleRsvpExport(request, env, url) {
         row.first_name,
         row.last_name,
         row.attendance,
+        normalizeInviteType(row.invite_type),
         normalizeTravelMode(row.travel_mode),
         normalizeMealPreference(row.meal_preference),
         row.dietary_needs || "",
@@ -171,6 +175,7 @@ function validateRsvpPayload(payload) {
     first_name: sanitizeString(payload?.first_name),
     last_name: sanitizeString(payload?.last_name),
     attendance: sanitizeString(payload?.attendance),
+    invite_type: sanitizeString(payload?.invite_type) || "full",
     travel_mode: sanitizeString(payload?.travel_mode),
     meal_preference: sanitizeString(payload?.meal_preference),
     dietary_needs: mergedDietaryNotes,
@@ -188,21 +193,28 @@ function validateRsvpPayload(payload) {
   } else if (cleaned.attendance !== "yes" && cleaned.attendance !== "no") {
     fieldErrors.attendance = "Ungültige Teilnahme-Auswahl.";
   }
+  if (cleaned.invite_type !== "full" && cleaned.invite_type !== "ceremony") {
+    fieldErrors.invite_type = "Ungültiger Einladungstyp.";
+  }
   if (cleaned.attendance === "yes") {
     if (!cleaned.travel_mode) {
       fieldErrors.travel_mode = "Anreise ist erforderlich.";
     } else if (cleaned.travel_mode !== "oev" && cleaned.travel_mode !== "auto") {
       fieldErrors.travel_mode = "Ungültige Anreise-Auswahl.";
     }
-
-    if (!cleaned.meal_preference) {
-      fieldErrors.meal_preference = "Menüwahl ist erforderlich.";
-    } else if (
-      cleaned.meal_preference !== "meat" &&
-      cleaned.meal_preference !== "vegetarian" &&
-      cleaned.meal_preference !== "vegan"
-    ) {
-      fieldErrors.meal_preference = "Ungültige Menüwahl.";
+    if (cleaned.invite_type === "full") {
+      if (!cleaned.meal_preference) {
+        fieldErrors.meal_preference = "Menüwahl ist erforderlich.";
+      } else if (
+        cleaned.meal_preference !== "meat" &&
+        cleaned.meal_preference !== "vegetarian" &&
+        cleaned.meal_preference !== "vegan"
+      ) {
+        fieldErrors.meal_preference = "Ungültige Menüwahl.";
+      }
+    } else {
+      cleaned.meal_preference = "";
+      cleaned.dietary_needs = "";
     }
   } else {
     cleaned.travel_mode = "";
@@ -273,6 +285,13 @@ function normalizeMealPreference(value) {
     return "Vegan";
   }
   return "";
+}
+
+function normalizeInviteType(value) {
+  if (value === "ceremony") {
+    return "Trauung & Apéro";
+  }
+  return "Trauung, Apéro & Fest";
 }
 
 function jsonResponse(payload, status) {

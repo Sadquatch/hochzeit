@@ -151,7 +151,6 @@ function mapSectionText(content) {
   setText("hero-date", content.weddingDateLabel);
   setText("hero-text", content.heroText);
   setText("hero-deadline-note", content.heroDeadlineNote);
-  setText("hotel-note-text", content.hotelNoteText);
   setText("locations-intro", content.locationsIntro);
   setText("rsvp-intro", content.rsvpIntro);
   setText("update-note-text", content.updateNoteText);

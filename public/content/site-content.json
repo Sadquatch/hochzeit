@@ -86,6 +86,7 @@
     {
       "name": "Mirja",
       "role": "Trauzeugin & Musikverantwortliche",
+      "image": "pictures/Mirj.png",
       "phoneDisplay": "+41 78 893 27 08",
       "phoneRaw": "+41788932708",
       "whatsapp": "https://wa.me/41788932708",
@@ -98,6 +99,7 @@
     {
       "name": "Manuel",
       "role": "Trauzeuge",
+      "image": "pictures/Manu.png",
       "phoneDisplay": "+41 79 125 98 42",
       "phoneRaw": "+41791259842",
       "whatsapp": "https://wa.me/41791259842",
@@ -109,6 +111,7 @@
     {
       "name": "Vivienne",
       "role": "Tätschmeisterin",
+      "image": "pictures/Vivienne.png",
       "phoneDisplay": "+41 79 676 95 43",
       "phoneRaw": "+41796769543",
       "whatsapp": "https://wa.me/41796769543",

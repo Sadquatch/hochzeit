@@ -31,4 +31,9 @@ Die Automatisierung ist eingerichtet:
 - **Cloudflare-Anbindung** (Account/Token + Worker/D1) ist für die Pipeline konfiguriert.
 - **Google-Sheets-Sync** läuft über die Action `sync-rsvp-to-google-sheets` (manuell + geplant) und zieht die RSVP-Daten aus dem CSV-Export.
 
+Wichtige Arbeitsregel:
+
+- **Kein manuelles Deploy** per `npm run deploy` für normale Änderungen.
+- Deployments erfolgen standardmäßig **ausschließlich über GitHub Actions** via Push auf `main`.
+
 Wichtige Voraussetzung bleibt: benötigte Secrets in GitHub und Cloudflare müssen aktuell und konsistent gehalten werden.
